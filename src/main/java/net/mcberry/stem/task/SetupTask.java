@@ -214,7 +214,7 @@ public abstract class SetupTask extends DefaultTask {
                         String assetUrl = "https://resources.download.minecraft.net/" + subDir + "/" + hash;
                         Files.createDirectories(assetFile.getParent());
                         downloadWithRetry(assetUrl, assetFile);
-                        getLogger().lifecycle("[Stem] Downloaded asset {}", hash);
+                        getLogger().lifecycle("[Stem] Downloaded asset {}", entry.getKey());
                     }
                 } catch (Exception e) {
                     errors.add(entry.getKey() + ": " + e.getMessage());
