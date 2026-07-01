@@ -1,11 +1,13 @@
+import org.gradle.plugin.compatibility.compatibility
+
 plugins {
     `java-gradle-plugin`
     `maven-publish`
-    id("com.gradle.plugin-publish") version("2.0.0")
+    id("com.gradle.plugin-publish") version("2.1.1")
 }
 
 group = "net.mcberry"
-version = "1.0.0"
+version = "1.0.1"
 
 repositories {
     mavenCentral()
@@ -36,6 +38,11 @@ gradlePlugin {
             description = "A plugin for Minecraft mod development"
             tags = listOf("minecraft", "modding")
             implementationClass = "net.mcberry.stem.StemPlugin"
+            compatibility {
+                features {
+                    configurationCache = false
+                }
+            }
         }
     }
 }
